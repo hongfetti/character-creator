@@ -40,10 +40,9 @@ function App() {
         <article>
           <h4>Abilities</h4>
           <ul>
-            {selectedClass.abilities.map( () => 
+            {selectedClass.abilities.map( (ability) => 
               <li>
-                {selectedClass.abilities.name}
-                {selectedClass.abilities.category}
+                {ability.name}({ability.range}): {ability.description}
 
               </li>)}
           </ul>
