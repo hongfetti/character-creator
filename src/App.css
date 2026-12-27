@@ -1,15 +1,16 @@
 .characterDisplay {
   display: flex;
-  width: 100%;
+  width: 90%;
+  align-items: flex-start;
   height: 50%;
   justify-content: center;
+  margin: 0 auto;
+  gap: 2rem;
 }
 
 .figure1 {
-  width: 35%;
+  flex: 0 0 35%;
   aspect-ratio: 1 / 1;
-  flex-shrink: 0;
-  max-width: 400px;
   margin: 0
 }
 
@@ -21,6 +22,8 @@
 
 .charDescription {
   display: flex;
+  flex: 1 1 0;
+  min-width: 0;
   flex-direction: column;
   text-align: left;
 }
@@ -28,11 +31,166 @@
 .charHeader {
   display: flex; 
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 0.75rem;
 
+}
+
+.charHeader h2 {
+  margin: 0;
 }
 
 .middleDisplay {
   display: flex;
-  justify-content: flex-start;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 2rem;
+}
+
+.middleDisplay ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.abilityBtn {
+  text-transform: capitalize;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.support {
+  background-color: rgba(45, 212, 191, 0.18);
+  border-color: #2dd4bf;
+}
+
+.support:hover {
+  background-color: rgba(45, 212, 191, 0.3);
+}
+
+.physical {
+  background-color: rgba(249, 115, 22, 0.18);
+  border-color: #f97316;
+}
+
+.physical:hover {
+  background-color: rgba(249, 115, 22, 0.3);
+}
+
+.magic {
+  background-color: rgba(59, 130, 246, 0.18);
+  border-color: #3b82f6;
+}
+
+.magic:hover {
+  background-color: rgba(59, 130, 246, 0.3);
+}
+
+css
+.formToggleBtn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background-color: var(--accent-bg);
+  color: inherit;
+  cursor: pointer;
+}
+
+.formToggleBtn:hover {
+  border-color: var(--accent);
+  filter: brightness(1.15);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+nav button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+nav button:hover {
+  border-color: var(--accent-border);
+}
+
+nav button.activeClass {
+  border-color: var(--accent);
+  background-color: var(--accent-bg);
+}
+
+.weaponRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.weaponBtn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #2b0101;
+  background-color: rgba(204, 39, 33, 0.14);
+  color: inherit;
+  cursor: pointer;
+}
+
+.weaponBtn:hover {
+  background-color: rgba(185, 27, 16, 0.25);
+}
+
+.tooltipBox {
+  margin-top: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 184, 106, 0.45);
+  border-left: 3px solid #d4b86a;
+  background-color: rgba(234, 197, 94, 0.14);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.tooltipBox p + p {
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 768px) {
+  .characterDisplay {
+    flex-direction: column;
+    align-items: center;
+    width: 92%;
+  }
+
+  .figure1 {
+    flex: 0 0 auto;
+    width: 70%;
+    max-width: 280px;
+  }
+
+  .charDescription {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .middleDisplay {
+    flex-direction: column;
+  }
+
+  .middleDisplay ul {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .middleDisplay article h3:first-child {
+    margin-top: 0;
+  }
 }

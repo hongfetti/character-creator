@@ -36,6 +36,7 @@ function App() {
 
             {selectedClass.form && (
               <button
+                className="formToggleBtn"
                 type="button"
                 onClick={() => {
                   setActiveForm(activeForm?null:"beastForm")
@@ -45,16 +46,19 @@ function App() {
               </button>)}
           </header>
 
-          <h3>Starting Weapon: 
+          <h3
+            className="weaponRow">Starting Weapon: 
             <button 
               type="button"
+              className="weaponBtn"
               onClick={ () => setActiveTooltip(activeTooltip === selectedClass.starterWeapon?null:selectedClass.starterWeapon)}>
-                {selectedClass.starterWeapon.type}
+                <p>{selectedClass.starterWeapon.type}</p>
             </button>
           </h3>
 
           {activeTooltip === selectedClass.starterWeapon && (
-            <article>
+            <article
+              className="tooltipBox">
               {selectedClass.starterWeapon.description}
 
               {selectedClass.starterWeapon.element && (
@@ -86,11 +90,13 @@ function App() {
                     
                     <button 
                       type="button"
+                      className={`abilityBtn ${ability.category === "Support"?"support":ability.dmgType?.toLowerCase()}`}
                       onClick={ () => setActiveTooltip(activeTooltip ===    ability?null:ability)}>
                         {ability.name}
                     </button>
                     {activeTooltip === ability && (
-                      <article>
+                      <article
+                        className="tooltipBox">
                         <p>{activeTooltip.description}</p>
                         <p>{activeTooltip.category} - Range: {activeTooltip.range}</p>
                       </article>
@@ -110,6 +116,7 @@ function App() {
           <button
           type="button"
           key={charClass.characterName}
+          className={charClass === selectedClass ? "activeClass" : ""}
           onClick={() => 
             {setSelectedClass(charClass) 
               setActiveForm(null)

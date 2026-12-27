@@ -22,6 +22,7 @@ export const moonblast = {
     description: "Channel the power of the moon to blast target",
     category: "Attack",
     range: "4",
+    dmgType:"Magic",
 }
 
 export const slash = {
@@ -29,12 +30,14 @@ export const slash = {
     description: "Slashes target enemy",
     category: "Attack",
     range: "1",
+    dmgType: "Physical",
 }
 
 export const thornskin = {
     name: "Thornskin",
     description: "User covers itself in thorns, increasing defense and damaging enemies on hit",
-    category: "Support"
+    category: "Support",
+    dmgType:"Magic",
 }
 
 export const shoot = {
@@ -42,20 +45,23 @@ export const shoot = {
     description: "Shoots target with Bow/Gun",
     category: "Attack",
     range: "2-4",
+    dmgType: "Physical",
 }
 
 export const ankleShot = {
     name: "Ankle Shot",
     description: "Shoots target in the ankles, slowing their movement speed",
     category: "Attack",
-    range: "2-4"
+    range: "2-4",
+    dmgType: "Physical",
 }
 
 export const strike = {
     name: "Strike",
     description: "Strike the target with equipped weapon",
     category: "Attack",
-    range: "1"
+    range: "1",
+    dmgType: "Physical",
 }
 
 export const intimidate = {
@@ -69,7 +75,8 @@ export const shank = {
     name: "Shank",
     description: "Stabs the target",
     category: "Attack",
-    range: "1"
+    range: "1",
+    dmgType: "Physical",
 }
 
 export const lacerate = {
@@ -77,6 +84,7 @@ export const lacerate = {
     description: "Lacerate an enemy, dealing damage and causing them to bleed",
     category: "Attack",
     range: "1",
+    dmgType: "Physical",
 }
 
 export const channelWeapon = {
@@ -84,6 +92,7 @@ export const channelWeapon = {
     description: "Deals weapon dmg, attribute matches equipped weapon's attribute",
     category: "Attack",
     range: "1-4",
+    dmgType:"Magic",
 }
 
 export const arcaneMissile = {
@@ -91,6 +100,7 @@ export const arcaneMissile = {
     description: "Fires one bolt of arcane damage. number of bolts increases with spell level",
     category: "Attack",
     range: "1-4",
+    dmgType:"Magic",
 }
 
 export const charge = {
@@ -98,4 +108,5 @@ export const charge = {
     description: "Charges forward to attack an enemy",
     category: "Attack",
     range: "2-3",
+    dmgType: "Physical",
 }

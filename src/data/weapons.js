@@ -14,47 +14,47 @@ export const type = {
 
 
 export const starterStaff = {
-    description: "a wooden staff, perfect for beginners",
+    description: "A wooden staff, perfect for beginners",
     type: type.staff,
     element: "Fire", 
 }
 
 export const starterMace = {
-    description: "a solid mace, perfect for beginners",
+    description: "A solid mace, perfect for beginners",
     type: type.mace,
 }
 
 export const starterBow = {
-    description: "a solid wooden bow, perfect for beginners",
+    description: "A solid wooden bow, perfect for beginners",
     type: type.bow,
 }
 
 export const starterSwordShield = {
-    description: "classic sword and board, perfect for beginners",
+    description: "A solid sword and sturdy shield, perfect for beginners",
     type: type.swordAndShield,
 }
 
 export const starterSword = {
-    description: "a solid 2 handed sword, perfect for beginners",
+    description: "A solid 2 handed sword, perfect for beginners",
     type: type.twoHandSword,
 }
 
 export const starterAxe = {
-    description: "a solid 2 handed axe, perfect for beginners",
+    description: "A solid 2 handed axe, perfect for beginners",
     type: type.twoHandAxe,
 }
 
 export const starter1hSword = {
-    description: "a solid 1 handed sword, perfect for beginners",
+    description: "A solid 1 handed sword, perfect for beginners",
     type: type.oneHandSword,
 }
 
 export const starterDagger = {
-    description: "a sharp dagger, perfect for beginners",
+    description: "A sharp dagger, perfect for beginners",
     type: type.dagger,
 }
 
 export const starterSpear = {
-    description: "a solid spear, perfect for beginners",
+    description: "A solid spear, perfect for beginners",
     type: type.spear,
 }

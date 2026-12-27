@@ -67,7 +67,7 @@ export const disciple = {
     usableWeapons: [weapons.type.mace, weapons.type.dagger, weapons.type.staff, weapons.type.tome, weapons.type.wand],
     feature: "TBD",
     stats: {Hp: 10, Attack: 5, Defense: 10, Magic: 15, MagicRes: 15, Finesse: 8, Speed: 7},
-    abilities: [abilities.channelWeapon, abilities.arcaneMissile]
+    abilities: [abilities.channelWeapon, abilities.mend]
 }
 
 export const lancer = {
