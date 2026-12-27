@@ -15,7 +15,7 @@ export const druid = {
     starterWeapon: weapons.starterMace,
     usableWeapons: [weapons.type.staff, weapons.type.mace],
     feature: "Allows the druid to shapeshift into various forms once per battle, gaining new abilities",
-    stats: {hp: 10, attack: 10, defense: 10, magic: 15, magicRes: 10, finesse: 7, speed: 8},
+    stats: {Hp: 10, Attack: 10, Defense: 10, Magic: 15, MagicRes: 10, Finesse: 7, Speed: 8},
     abilities: [abilities.mend, abilities.moonblast, abilities.shapeshiftBeast],
     form: {beastForm: forms.beastForm}
 }
@@ -26,7 +26,7 @@ export const ranger = {
     starterWeapon: weapons.starterBow,
     usableWeapons: [weapons.type.bow, weapons.type.gun],
     feature: "Allies (self included) deal increased damage to the unit most recently damaged by this unit",
-    stats: {hp: 10, attack: 5, defense: 10, magic: 5, magicRes: 10, finesse: 15, speed: 15},
+    stats: {Hp: 10, Attack: 5, Defense: 10, Magic: 5, MagicRes: 10, Finesse: 15, Speed: 15},
     abilities: [abilities.shoot, abilities.ankleShot]
 }
 
@@ -36,7 +36,7 @@ export const warrior = {
     starterWeapon: weapons.starterSwordShield,
     usableWeapons: [weapons.type.oneHandSword, weapons.type.twoHandSword, weapons.type.shield, weapons.type.oneHandAxe, weapons.type.twoHandAxe],
     feature: "TBD",
-    stats: {hp: 15, attack: 15, defense: 15, magic: 5, magicRes: 5, finesse: 5, speed: 5},
+    stats: {Hp: 15, Attack: 15, Defense: 15, Magic: 5, MagicRes: 5, Finesse: 5, Speed: 5},
     abilities: [abilities.strike, abilities.intimidate]
 }
 
@@ -46,7 +46,7 @@ export const rogue = {
     starterWeapon: weapons.starterDagger,
     usableWeapons: [weapons.type.dagger, weapons.type.oneHandSword],
     feature: "Can equip a second weapon in the offhand to dual wield. Starts with 2 weapons",
-    stats: {hp: 5, attack: 10, defense: 5, magic: 10, magicRes: 5, finesse: 20, speed: 15},
+    stats: {Hp: 5, Attack: 10, Defense: 5, Magic: 10, MagicRes: 5, Finesse: 20, Speed: 15},
     abilities: [abilities.shank, abilities.lacerate]
 }
 
@@ -56,7 +56,7 @@ export const mystic = {
     starterWeapon: weapons.starterStaff,
     usableWeapons: [weapons.type.staff, weapons.type.dagger, weapons.type.oneHandSword, weapons.type.tome, weapons.type.wand],
     feature: "TBD",
-    stats: {hp: 10, attack: 5, defense: 5, magic: 20, magicRes: 15, finesse: 5, speed: 10},
+    stats: {Hp: 10, Attack: 5, Defense: 5, Magic: 20, MagicRes: 15, Finesse: 5, Speed: 10},
     abilities: [abilities.channelWeapon, abilities.arcaneMissile]
 }
 
@@ -66,7 +66,7 @@ export const disciple = {
     starterWeapon: weapons.starterStaff,
     usableWeapons: [weapons.type.mace, weapons.type.dagger, weapons.type.staff, weapons.type.tome, weapons.type.wand],
     feature: "TBD",
-    stats: {hp: 10, attack: 5, defense: 10, magic: 15, magicRes: 15, finesse: 8, speed: 7},
+    stats: {Hp: 10, Attack: 5, Defense: 10, Magic: 15, MagicRes: 15, Finesse: 8, Speed: 7},
     abilities: [abilities.channelWeapon, abilities.arcaneMissile]
 }
 
@@ -76,6 +76,6 @@ export const lancer = {
     starterWeapon: weapons.starterSpear,
     usableWeapons: [weapons.type.spear, weapons.type.polearm],
     feature: "TBD",
-    stats: {hp: 12, attack: 12, defense: 12, magic: 5, magicRes: 7, finesse: 10, speed: 12},
+    stats: {Hp: 12, Attack: 12, Defense: 12, Magic: 5, MagicRes: 7, Finesse: 10, Speed: 12},
     abilities: [abilities.slash, abilities.charge]
 }

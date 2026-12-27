@@ -1,5 +1,6 @@
 import { useState } from "react"
 import * as classes from "./data/classes"
+import "./App.css"
 
 const classArray = Object.values(classes)
 const getRandomClass = () => classArray[Math.floor(Math.random()*classArray.length)]
@@ -9,53 +10,108 @@ function App() {
   const [activeForm, setActiveForm] = useState(null)
   const [activeTooltip, setActiveTooltip] = useState(null)
 
-  
+  const activeSheet = selectedClass.form?.[activeForm] || selectedClass 
 
   return (
     <main>
       <h1>Character Creator</h1>
-      <h2></h2>
-      
-      <figure>
-        <img 
-          src={selectedClass.image}
-          alt={selectedClass.characterName}
-        />
-      </figure>
 
-      <section>
-        <h2>{selectedClass.characterName}</h2>
+      <section
+        className="characterDisplay">
+        <figure
+        className="figure1">
+          <img 
+            className="displayImg"
+            src={activeSheet.image || selectedClass.image}
+            alt={selectedClass.characterName}
+          />
+        </figure>
 
-        <ul>
-          {Object.entries(selectedClass.stats).map(([statName, statValue]) => 
-            <li>{statName}: {statValue}</li>)
+        <section 
+          className="charDescription">
+
+          <header 
+            className="charHeader">
+            <h2>{selectedClass.characterName} {activeSheet.formName && `- ${activeSheet.formName}` }</h2> 
+
+            {selectedClass.form && (
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveForm(activeForm?null:"beastForm")
+                  setActiveTooltip(null)
+                  }}>
+                {activeForm?"Base Form":"Beast Form"}
+              </button>)}
+          </header>
+
+          <h3>Starting Weapon: 
+            <button 
+              type="button"
+              onClick={ () => setActiveTooltip(activeTooltip === selectedClass.starterWeapon?null:selectedClass.starterWeapon)}>
+                {selectedClass.starterWeapon.type}
+            </button>
+          </h3>
+
+          {activeTooltip === selectedClass.starterWeapon && (
+            <article>
+              {selectedClass.starterWeapon.description}
+
+              {selectedClass.starterWeapon.element && (
+                <p>Element: {selectedClass.starterWeapon.element}</p>
+              )}
+            </article>)
           }
-        </ul>
+          
+          
 
-        <article>
-          <h4>Feature</h4>
-          <p>{selectedClass.feature}</p>
-        </article>
+          <section
+            className="middleDisplay">
 
-        <article>
-          <h4>Abilities</h4>
-          <ul>
-            {selectedClass.abilities.map( (ability) => 
-              <li>
-                {ability.name}({ability.range}): {ability.description}
+            <ul>
+              {Object.entries(activeSheet.stats).map(([statName, statValue]) => 
+                <li key={statName}>{statName}: {statValue}</li>)
+              }
+            </ul>
 
-              </li>)}
-          </ul>
-        </article>
-      </section>
+            <article>
+              <h3>Feature</h3>
+              <p>{activeSheet.feature}</p>
+          
+              <h3>Abilities</h3>
+              <ul>
+                {activeSheet.abilities.map( (ability) =>
+                  <li
+                  key={ability.name}>
+                    
+                    <button 
+                      type="button"
+                      onClick={ () => setActiveTooltip(activeTooltip ===    ability?null:ability)}>
+                        {ability.name}
+                    </button>
+                    {activeTooltip === ability && (
+                      <article>
+                        <p>{activeTooltip.description}</p>
+                        <p>{activeTooltip.category} - Range: {activeTooltip.range}</p>
+                      </article>
+                    )}
+                  </li>)} 
+                </ul>
+            </article>
+
+                    
+          </section>
+        </section>
       
+      </section>  
+
       <nav> 
         {classArray.map((charClass) => 
           <button
-            type="button"
-            key={charClass.characterName}
-            onClick={() => 
-              {setSelectedClass(charClass) 
+          type="button"
+          key={charClass.characterName}
+          onClick={() => 
+            {setSelectedClass(charClass) 
               setActiveForm(null)
               setActiveTooltip(null)}
             }>
