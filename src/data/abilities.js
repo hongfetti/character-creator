@@ -3,6 +3,7 @@ export const mend = {
     description: "Heal target for a small amount",
     category: "Support",
     range: "4",
+    manaCost: 1,
 }
 
 export const shapeshiftBeast = {
@@ -23,6 +24,10 @@ export const moonblast = {
     category: "Attack",
     range: "4",
     dmgType:"Magic",
+    scalingStat: "Magic",
+    scalingRatio: 0.25,
+    manaCost: 0,
+    cantrip: true,
 }
 
 export const slash = {
@@ -31,6 +36,8 @@ export const slash = {
     category: "Attack",
     range: "1",
     dmgType: "Physical",
+    scalingStat: "Strength",
+    scalingRatio: 0.25,
 }
 
 export const thornskin = {
@@ -38,6 +45,8 @@ export const thornskin = {
     description: "User covers itself in thorns, increasing defense and damaging enemies on hit",
     category: "Support",
     dmgType:"Magic",
+    duration: 3,
+    manaCost: 1,
 }
 
 export const shoot = {
@@ -46,6 +55,8 @@ export const shoot = {
     category: "Attack",
     range: "2-4",
     dmgType: "Physical",
+    scalingStat: "Finesse",
+    scalingRatio: 0.25,
 }
 
 export const ankleShot = {
@@ -54,6 +65,8 @@ export const ankleShot = {
     category: "Attack",
     range: "2-4",
     dmgType: "Physical",
+    scalingStat: "Finesse",
+    scalingRatio: 0.25,
 }
 
 export const strike = {
@@ -62,6 +75,8 @@ export const strike = {
     category: "Attack",
     range: "1",
     dmgType: "Physical",
+    scalingStat: "Strength",
+    scalingRatio: 0.25,
 }
 
 export const intimidate = {
@@ -77,6 +92,8 @@ export const shank = {
     category: "Attack",
     range: "1",
     dmgType: "Physical",
+    scalingStat: "Finesse",
+    scalingRatio: 0.25,
 }
 
 export const lacerate = {
@@ -85,6 +102,8 @@ export const lacerate = {
     category: "Attack",
     range: "1",
     dmgType: "Physical",
+    scalingStat: "Finesse",
+    scalingRatio: 0.25,
 }
 
 export const channelWeapon = {
@@ -93,6 +112,10 @@ export const channelWeapon = {
     category: "Attack",
     range: "1-4",
     dmgType:"Magic",
+    scalingStat: "Magic",
+    scalingRatio: 0.25,
+    manaCost: 0,
+    cantrip: true,
 }
 
 export const arcaneMissile = {
@@ -101,6 +124,9 @@ export const arcaneMissile = {
     category: "Attack",
     range: "1-4",
     dmgType:"Magic",
+    scalingStat: "Magic",
+    scalingRatio: 0.25,
+    manaCost: 1,
 }
 
 export const charge = {
@@ -109,4 +135,6 @@ export const charge = {
     category: "Attack",
     range: "2-3",
     dmgType: "Physical",
+    scalingStat: "Strength",
+    scalingRatio: 0.25,
 }

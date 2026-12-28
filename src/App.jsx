@@ -1,6 +1,7 @@
 import { useState } from "react"
 import * as classes from "./data/classes"
 import "./App.css"
+import TestBattle from "./TestBattle"
 
 const classArray = Object.values(classes)
 const getRandomClass = () => classArray[Math.floor(Math.random()*classArray.length)]
@@ -9,8 +10,18 @@ function App() {
   const [selectedClass, setSelectedClass] = useState(getRandomClass)
   const [activeForm, setActiveForm] = useState(null)
   const [activeTooltip, setActiveTooltip] = useState(null)
+  const [screen, setScreen] = useState("creator")
 
   const activeSheet = selectedClass.form?.[activeForm] || selectedClass 
+  
+  if (screen === "battle") {
+    return (
+      <TestBattle
+        selectedClass={selectedClass}
+        onBack={() => setScreen("creator")}
+        />
+    )
+  }
 
   return (
     <main>
@@ -126,6 +137,12 @@ function App() {
           </button>)
         }
       </nav>
+
+      <button
+        type="button"
+        onClick={() => setScreen("battle")}>
+          To Battle!
+        </button>
     </main>
     
   )

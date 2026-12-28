@@ -194,3 +194,26 @@ nav button.activeClass {
     margin-top: 0;
   }
 }
+
+.battleGrid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 90%;
+  max-width: 450px;
+  margin: 1rem auto;
+}
+
+.gridTile {
+  flex: 0 0 20%;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gridTile.reachable {
+  background-color: var(--accent-bg);
+  border-color: var(--accent);
+}
