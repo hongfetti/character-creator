@@ -47,6 +47,10 @@ export const thornskin = {
     dmgType:"Magic",
     duration: 3,
     manaCost: 1,
+    scalingStat: "Magic",
+    scalingRatio: 0.25,
+    reflectRatio: 0.25,
+    defenseBonus: 1,
 }
 
 export const shoot = {
