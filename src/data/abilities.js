@@ -2,8 +2,12 @@ export const mend = {
     name: "Mend",
     description: "Heal target for a small amount",
     category: "Support",
+    targetType: "Ally",
     range: "4",
     manaCost: 1,
+    baseHeal: 3,
+    scalingStat: "Magic",
+    scalingRatio: 0.25,
 }
 
 export const shapeshiftBeast = {
@@ -50,7 +54,7 @@ export const thornskin = {
     scalingStat: "Magic",
     scalingRatio: 0.25,
     reflectRatio: 0.25,
-    defenseBonus: 1,
+    statBonuses: { Defense: 1 },
 }
 
 export const shoot = {
@@ -71,6 +75,8 @@ export const ankleShot = {
     dmgType: "Physical",
     scalingStat: "Finesse",
     scalingRatio: 0.25,
+    duration: 1,
+    movePenalty: 1,
 }
 
 export const strike = {
@@ -88,6 +94,8 @@ export const intimidate = {
     description: "Intimidate the target, reducing damage dealt by them",
     category: "Support",
     range: "1-4",
+    duration: 2,
+    damagePenalty: 0.25,
 }
 
 export const shank = {
@@ -106,8 +114,12 @@ export const lacerate = {
     category: "Attack",
     range: "1",
     dmgType: "Physical",
-    scalingStat: "Finesse",
+    scalingStat: "Strength",
     scalingRatio: 0.25,
+    weaponRatio: 0.85,
+    duration: 3,
+    dotRatio: 0.24,
+    dotKind: "Bleed",
 }
 
 export const channelWeapon = {
@@ -140,5 +152,21 @@ export const charge = {
     range: "2-3",
     dmgType: "Physical",
     scalingStat: "Strength",
+    weaponRatio: 1.25,
     scalingRatio: 0.25,
+    dashToTarget: true,
+}
+
+export const poisonDart = {
+  name: "Poison Dart",
+  description: "Fires a venomous dart, dealing poison damage over 2 turns",
+  category: "Attack",
+  range: "2-3",
+  dmgType: "Physical",
+  scalingStat: "Finesse",
+  scalingRatio: 0.25,
+  weaponRatio: 0,
+  duration: 2,
+  dotRatio: 0.4,
+  dotKind: "Poison",
 }

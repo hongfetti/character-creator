@@ -16,7 +16,7 @@ export const druid = {
     usableWeapons: [weapons.type.staff, weapons.type.mace],
     feature: "Allows the druid to shapeshift into various forms once per battle, gaining new abilities",
     stats: {Hp: 10, Attack: 10, Defense: 10, Magic: 15, MagicRes: 10, Finesse: 7, Speed: 8},
-    abilities: [abilities.mend, abilities.moonblast, abilities.shapeshiftBeast],
+    abilities: [abilities.mend, abilities.moonblast],
     form: {beastForm: forms.beastForm},
     maxMana: 4,
 }
@@ -47,8 +47,9 @@ export const rogue = {
     starterWeapon: weapons.starterDagger,
     usableWeapons: [weapons.type.dagger, weapons.type.oneHandSword],
     feature: "Can equip a second weapon in the offhand to dual wield. Starts with 2 weapons",
-    stats: {Hp: 5, Strength: 10, Defense: 5, Magic: 10, MagicRes: 5, Finesse: 20, Speed: 15},
-    abilities: [abilities.shank, abilities.lacerate]
+    stats: {Hp: 10, Strength: 5, Defense: 5, Magic: 10, MagicRes: 5, Finesse: 20, Speed: 15},
+    abilities: [abilities.shank, abilities.poisonDart],
+    offhandRatio: 0.5,
 }
 
 export const mystic = {
@@ -80,5 +81,5 @@ export const lancer = {
     usableWeapons: [weapons.type.spear, weapons.type.polearm],
     feature: "TBD",
     stats: {Hp: 12, Strength: 12, Defense: 12, Magic: 5, MagicRes: 7, Finesse: 10, Speed: 12},
-    abilities: [abilities.slash, abilities.charge]
+    abilities: [abilities.lacerate, abilities.charge]
 }

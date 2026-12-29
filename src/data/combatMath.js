@@ -5,22 +5,22 @@ function rollWeaponDamage(weapon)  {
 }
 
 export function calculateDamage(attacker, defender, weapon, ability) {
-    const weaponRoll = rollWeaponDamage(weapon)
+    const weaponRoll = rollWeaponDamage(weapon) * (ability.weaponRatio ?? 1)
     const statValue = attacker.stats[ability.scalingStat] ?? 0
     const scaledRaw = weaponRoll + statValue * (ability.scalingRatio ?? 0)
 
     const critChance = (attacker.stats.Finesse ?? 0) / 100
-    const isCrit = Math.random() < critChance
+    const isCrit = ability.canCrit !== false && Math.random() < critChance
     const postCrit = isCrit ? scaledRaw * 1.5 : scaledRaw
 
-    const mitigation = 
-    ability.dmgType === "Magic"
-    ? defender.stats.MagicRes
-    : defender.stats.Defense
+    const mitigation =
+        ability.dmgType === "Magic"
+            ? defender.stats.MagicRes
+            : defender.stats.Defense
 
     const finalDamage = Math.max(1, Math.round(postCrit - mitigation))
 
-    return {damage: finalDamage, isCrit}
+    return { damage: finalDamage, isCrit }
 }
 
 export function getManaGain(ability, isCrit) {

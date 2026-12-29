@@ -2,6 +2,7 @@ import { useState } from "react"
 import * as classes from "./data/classes"
 import "./App.css"
 import TestBattle from "./TestBattle"
+import { ACT_1_NODES } from "../src/data/act1Nodes"
 
 const classArray = Object.values(classes)
 const getRandomClass = () => classArray[Math.floor(Math.random()*classArray.length)]
@@ -10,18 +11,74 @@ function App() {
   const [selectedClass, setSelectedClass] = useState(getRandomClass)
   const [activeForm, setActiveForm] = useState(null)
   const [activeTooltip, setActiveTooltip] = useState(null)
-  const [screen, setScreen] = useState("creator")
+  const [screen, setScreen] = useState("Creator")
+
+  const [nodeIndex, setNodeIndex] = useState(0)
+  const [runHp, setRunHp] = useState(null)
+  
+  function advanceNode(nextHp = runHp) {
+    setRunHp(nextHp)
+    setNodeIndex((prev) => prev +1)
+  }
+  
+  function handleBackToCreator() {
+    setScreen("Creator")
+    setNodeIndex(0)
+    setRunHp(null)
+  }
 
   const activeSheet = selectedClass.form?.[activeForm] || selectedClass 
   
   if (screen === "battle") {
+  const currentNode = ACT_1_NODES[nodeIndex]
+
+  if (!currentNode) {
     return (
-      <TestBattle
-        selectedClass={selectedClass}
-        onBack={() => setScreen("creator")}
-        />
+      <main>
+        <h2>Act 1 Cleared!</h2>
+        <button type="button" onClick={handleBackToCreator}>
+          Back to Character Creator
+        </button>
+      </main>
     )
   }
+
+  if (
+    currentNode.type === "combat" ||
+    currentNode.type === "elite" ||
+    currentNode.type === "boss"
+  ) {
+    return (
+      <TestBattle
+        key={nodeIndex}
+        selectedClass={selectedClass}
+        enemyKeys={currentNode.enemies}
+        nodeLabel={`Node ${currentNode.node} (${currentNode.type})`}
+        initialHp={runHp ?? selectedClass.stats.Hp}
+        onBack={handleBackToCreator}
+        onVictory={(remainingHp) => advanceNode(remainingHp)}
+      />
+    )
+  }
+
+  return (
+    <main>
+      <h2>
+        Node {currentNode.node} — {currentNode.type}
+      </h2>
+      <button
+        type="button"
+        onClick={() =>
+          advanceNode(
+            currentNode.type === "rest" ? selectedClass.stats.Hp : runHp
+          )
+        }
+      >
+        Continue
+      </button>
+    </main>
+  )
+}
 
   return (
     <main>
@@ -140,7 +197,11 @@ function App() {
 
       <button
         type="button"
-        onClick={() => setScreen("battle")}>
+        onClick={() => {
+          setNodeIndex(0)
+          setRunHp(selectedClass.stats.Hp)
+          setScreen("battle")
+        }}>
           To Battle!
         </button>
     </main>
